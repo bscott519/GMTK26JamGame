@@ -1,9 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://dq82jl8w6a04i"]
+[gd_scene load_steps=20 format=3 uid="uid://dq82jl8w6a04i"]
 
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="1_8popx"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_d5ou2"]
 [ext_resource type="PackedScene" uid="uid://d3cv1sb1ee6l0" path="res://Assets/Furniture (GLB format)/rugRectangle.glb" id="3_d5ou2"]
 [ext_resource type="PackedScene" uid="uid://cawfthomf8bml" path="res://Assets/Furniture (GLB format)/wallDoorwayWide.glb" id="4_12ifi"]
+[ext_resource type="PackedScene" uid="uid://dwebj7buy2177" path="res://Assets/Sitting Idle.fbx" id="5_1fajk"]
+[ext_resource type="Script" uid="uid://brncnvki45xua" path="res://Scenes/bomb_disarm.gd" id="6_y55xa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6snk"]
 albedo_color = Color(0.62733126, 0.4604466, 0.27511227, 1)
@@ -46,6 +48,19 @@ albedo_color = Color(0.18538326, 0.18538326, 0.18538326, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xwxio"]
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xwxio"]
+radius = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynf5e"]
+transparency = 1
+albedo_color = Color(1.92523e-07, 0.34057334, 0.8331312, 1)
+emission_enabled = true
+emission = Color(0.03166609, 0.23996133, 0.49143112, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_d2wid"]
+material = SubResource("StandardMaterial3D_ynf5e")
 
 [node name="BossLevel" type="Node3D"]
 
@@ -275,3 +290,21 @@ material = SubResource("StandardMaterial3D_y55xa")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.747429, 1.5629795, -2.1080728)
 size = Vector3(0.05, 0.5, 0.5)
 material = SubResource("StandardMaterial3D_xwxio")
+
+[node name="Sitting Idle" parent="." instance=ExtResource("5_1fajk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4462814, 0.10385786, 0.1500082)
+
+[node name="FinishLine" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8365777, -1.2383747, 0.5105667)
+script = ExtResource("6_y55xa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0131845, 2.8663218, -2.606493)
+shape = SubResource("SphereShape3D_xwxio")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0131845, 2.8663218, -2.606493)
+transparency = 0.7
+mesh = SubResource("SphereMesh_d2wid")
+
+[editable path="Sitting Idle"]
