@@ -19,12 +19,12 @@ sky_horizon_color = Color(0.101960786, 0.14117648, 0.21960784, 1)
 ground_bottom_color = Color(0.011764706, 0.015686275, 0.039215688, 1)
 ground_horizon_color = Color(0.050980393, 0.07058824, 0.1254902, 1)
 
-[sub_resource type="Sky" id="Sky_vijbk"]
+[sub_resource type="Sky" id="Sky_3pvil"]
 sky_material = SubResource("ProceduralSkyMaterial_tbshp")
 
 [sub_resource type="Environment" id="Environment_lpgjf"]
 background_mode = 2
-sky = SubResource("Sky_vijbk")
+sky = SubResource("Sky_3pvil")
 ambient_light_color = Color(0.22745098, 0.2901961, 0.41960785, 1)
 ambient_light_energy = 0.5
 tonemap_mode = 2
