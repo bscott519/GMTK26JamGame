@@ -1,4 +1,4 @@
-[gd_scene load_steps=127 format=4 uid="uid://s0d73ntjqyfw"]
+[gd_scene load_steps=128 format=4 uid="uid://s0d73ntjqyfw"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_y2yxb"]
 [ext_resource type="PackedScene" uid="uid://cdf4bb85sgflt" path="res://Scenes/mob_associate.tscn" id="3_6sl1r"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cix8k5enxarl" path="res://Scripts/game_manager.gd" id="6_f6la0"]
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="7_djkp1"]
 [ext_resource type="PackedScene" uid="uid://djqkoitodg3vt" path="res://Assets/Industrial Buildings (GLB format)/building-s.glb" id="8_ay0lb"]
+[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scenes/finish_line.gd" id="9_630qq"]
 [ext_resource type="PackedScene" uid="uid://ck7v5sv1bpvc0" path="res://Assets/Roads (GLB format)/road-straight.glb" id="9_nmkph"]
 [ext_resource type="PackedScene" uid="uid://bgvtea8xr6le4" path="res://Assets/Roads (GLB format)/road-intersection-line.glb" id="10_8wnqf"]
 [ext_resource type="PackedScene" uid="uid://beopylaghtt8x" path="res://Assets/Roads (GLB format)/road-crossroad-line.glb" id="11_87gun"]
@@ -44,12 +45,12 @@ sky_horizon_color = Color(0.101960786, 0.14117648, 0.21960784, 1)
 ground_bottom_color = Color(0.011764706, 0.015686275, 0.039215688, 1)
 ground_horizon_color = Color(0.050980393, 0.07058824, 0.1254902, 1)
 
-[sub_resource type="Sky" id="Sky_vijbk"]
+[sub_resource type="Sky" id="Sky_gaafq"]
 sky_material = SubResource("ProceduralSkyMaterial_y2yxb")
 
 [sub_resource type="Environment" id="Environment_6sl1r"]
 background_mode = 2
-sky = SubResource("Sky_vijbk")
+sky = SubResource("Sky_gaafq")
 ambient_light_color = Color(0.22745098, 0.2901961, 0.41960785, 1)
 ambient_light_energy = 0.5
 tonemap_mode = 2
@@ -288,7 +289,7 @@ bg_color = Color(0.05882353, 0.16470589, 0.40784314, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_djkp1"]
 radius = 10.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynf5e"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_630qq"]
 transparency = 1
 albedo_color = Color(1.92523e-07, 0.34057334, 0.8331312, 1)
 emission_enabled = true
@@ -296,7 +297,7 @@ emission = Color(0.03166609, 0.23996133, 0.49143112, 1)
 emission_energy_multiplier = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_ay0lb"]
-material = SubResource("StandardMaterial3D_ynf5e")
+material = SubResource("StandardMaterial3D_630qq")
 radius = 10.0
 height = 20.0
 
@@ -2606,6 +2607,8 @@ text = "Close"
 
 [node name="FinishLine" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -670.16504, 0, 1126)
+script = ExtResource("9_630qq")
+next_scene_path = "uid://cqvmdp40n8b1t"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FinishLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.462433, 3.704359, -2.0420265)
@@ -5174,7 +5177,6 @@ omni_range = 15.0
 [connection signal="pressed" from="WinLossScreen/PauseMenu/PauseMainMenuButton" to="WinLossScreen" method="_on_pause_main_menu_pressed"]
 [connection signal="pressed" from="WinLossScreen/PauseMenu/ControlsButton" to="WinLossScreen" method="_on_controls_pressed"]
 [connection signal="pressed" from="WinLossScreen/ControlsPanel/CloseControlsButton" to="WinLossScreen" method="_on_close_controls_pressed"]
-[connection signal="body_entered" from="FinishLine" to="WinLossScreen" method="_on_finish_line_body_entered"]
 
 [editable path="building-s2"]
 [editable path="building-s3"]

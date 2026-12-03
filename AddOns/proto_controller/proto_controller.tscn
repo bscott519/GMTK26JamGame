@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bs72ogkvdd7d6"]
+[gd_scene load_steps=31 format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://btkacfexq1kj6" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
 [ext_resource type="PackedScene" uid="uid://bl8if06tfld0e" path="res://Scenes/impact_effect.tscn" id="2_0rk7u"]
@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://bgshc67anlcb6" path="res://Sounds/SwordHit.wav" id="10_ue3g7"]
 [ext_resource type="Script" uid="uid://dxc0cnrr2shb8" path="res://addons/proto_controller/ammo_label.gd" id="13_2yh8o"]
 [ext_resource type="Script" uid="uid://3os8qg3vhgk1" path="res://addons/proto_controller/focus_bar.gd" id="15_gxq8o"]
+[ext_resource type="PackedScene" uid="uid://dyiqhr7snkbc2" path="res://Scenes/enemy_counter.tscn" id="17_3o3af"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
@@ -677,6 +678,8 @@ offset_right = 446.0
 offset_bottom = 17.0
 theme_override_font_sizes/font_size = 25
 text = "Special Ready - Press F!"
+
+[node name="EnemyCounter" parent="CanvasLayer" instance=ExtResource("17_3o3af")]
 
 [editable path="Idle"]
 [editable path="Jumping"]

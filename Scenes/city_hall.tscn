@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://cqvmdp40n8b1t"]
+[gd_scene load_steps=37 format=3 uid="uid://cqvmdp40n8b1t"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_tbshp"]
 [ext_resource type="PackedScene" uid="uid://c7i5uhj5753wp" path="res://Assets/Furniture (GLB format)/doorwayFront.glb" id="2_lpgjf"]
@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dao6rdq2sc14t" path="res://Assets/Furniture (GLB format)/kitchenCabinetUpperLow.glb" id="6_gvk18"]
 [ext_resource type="PackedScene" uid="uid://6a3rdnecphcb" path="res://Assets/Furniture (GLB format)/doorway.glb" id="7_x6ts7"]
 [ext_resource type="PackedScene" uid="uid://cawfthomf8bml" path="res://Assets/Furniture (GLB format)/wallDoorwayWide.glb" id="8_1oy6p"]
+[ext_resource type="Script" uid="uid://cn5vgnyo8db5j" path="res://Scripts/enemy_zone.gd" id="9_1b7hj"]
+[ext_resource type="PackedScene" uid="uid://cdf4bb85sgflt" path="res://Scenes/mob_associate.tscn" id="10_3pvil"]
+[ext_resource type="PackedScene" uid="uid://cy3nr58mat3vk" path="res://Scenes/armed_mobster.tscn" id="11_vhve8"]
+[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scenes/finish_line.gd" id="12_3pvil"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tbshp"]
 sky_top_color = Color(0.019607844, 0.03137255, 0.078431375, 1)
@@ -83,6 +87,21 @@ data = PackedVector3Array(0.4576, 0.9812, -0.089099996, 0.4576, 0.9812, 0, 0.457
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1oy6p"]
 albedo_color = Color(0.18538326, 0.18538326, 0.18538326, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vhve8"]
+radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynf5e"]
+transparency = 1
+albedo_color = Color(1.92523e-07, 0.34057334, 0.8331312, 1)
+emission_enabled = true
+emission = Color(0.03166609, 0.23996133, 0.49143112, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wgxvm"]
+material = SubResource("StandardMaterial3D_ynf5e")
+radius = 6.0
+height = 12.0
 
 [node name="CityHall" type="Node3D"]
 
@@ -768,6 +787,85 @@ transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50133896, 0.538345, -0.47210407)
 size = Vector3(0.9, 1, 1)
 material = SubResource("StandardMaterial3D_1oy6p")
+
+[node name="EnemyZone11" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.689293, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone11"]
+visible = false
+
+[node name="EnemyZone9" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.426464, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone9"]
+visible = false
+
+[node name="EnemyZone10" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.088808, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone10"]
+visible = false
+
+[node name="EnemyZone12" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.376556, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone12"]
+visible = false
+
+[node name="EnemyZone13" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.298119, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone13"]
+visible = false
+
+[node name="EnemyZone14" type="Marker3D" parent="." groups=["EnemyZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0430565, 0.76785374, -0.2897358)
+script = ExtResource("9_1b7hj")
+ranged_chance = 0.3
+melee_scene = ExtResource("10_3pvil")
+ranged_scene = ExtResource("11_vhve8")
+use_weighted_mix = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EnemyZone14"]
+visible = false
+
+[node name="FinishLine" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.279793, -2.1811295, 1.9778914)
+script = ExtResource("12_3pvil")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.462433, 3.704359, -2.0420265)
+shape = SubResource("SphereShape3D_vhve8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -2.238617)
+transparency = 0.7
+mesh = SubResource("SphereMesh_wgxvm")
 
 [editable path="benchCushion"]
 [editable path="benchCushion2"]

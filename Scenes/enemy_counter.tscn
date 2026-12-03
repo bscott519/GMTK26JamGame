@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyiqhr7snkbc2"]
+
+[ext_resource type="Script" uid="uid://dwsvjtp4x4hh0" path="res://enemy_counter.gd" id="1_1dsxb"]
+
+[node name="EnemyCounter" type="Label"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+script = ExtResource("1_1dsxb")
