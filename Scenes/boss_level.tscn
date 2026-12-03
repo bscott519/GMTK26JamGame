@@ -1,3 +1,152 @@
-[gd_scene format=3 uid="uid://dq82jl8w6a04i"]
+[gd_scene load_steps=10 format=3 uid="uid://dq82jl8w6a04i"]
+
+[ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="1_8popx"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_d5ou2"]
+[ext_resource type="PackedScene" uid="uid://d3cv1sb1ee6l0" path="res://Assets/Furniture (GLB format)/rugRectangle.glb" id="3_d5ou2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6snk"]
+albedo_color = Color(0.62733126, 0.4604466, 0.27511227, 1)
+metallic = 0.5
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6snk"]
+sky_top_color = Color(0.019607844, 0.03137255, 0.078431375, 1)
+sky_horizon_color = Color(0.101960786, 0.14117648, 0.21960784, 1)
+ground_bottom_color = Color(0.011764706, 0.015686275, 0.039215688, 1)
+ground_horizon_color = Color(0.050980393, 0.07058824, 0.1254902, 1)
+
+[sub_resource type="Sky" id="Sky_vijbk"]
+sky_material = SubResource("ProceduralSkyMaterial_g6snk")
+
+[sub_resource type="Environment" id="Environment_14uhd"]
+background_mode = 2
+sky = SubResource("Sky_vijbk")
+ambient_light_color = Color(0.22745098, 0.2901961, 0.41960785, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8popx"]
+albedo_color = Color(0.627451, 0.45882353, 0.27450982, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5ou2"]
+albedo_color = Color(0.627451, 0.45882353, 0.27450982, 1)
+metallic = 0.5
 
 [node name="BossLevel" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(30, 0.2, 30)
+material = SubResource("StandardMaterial3D_g6snk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+use_collision = true
+size = Vector3(30, 0.2, 30)
+material = SubResource("StandardMaterial3D_g6snk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-4.371139e-08, -0.86602545, 0.49999997, 0, 0.49999997, 0.86602545, -1, 3.7855173e-08, -2.1855692e-08, 0, 0, 0)
+light_color = Color(0.78128546, 0.84057295, 0.9257295, 1)
+light_energy = 0.15
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_14uhd")
+
+[node name="Countdown" parent="." instance=ExtResource("1_8popx")]
+
+[node name="ProtoController" parent="." instance=ExtResource("2_d5ou2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8684387, 0, 0)
+
+[node name="CSGCylinder3D24" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9041214, 5.3186636, 6.16613)
+use_collision = true
+radius = 1.0
+height = 12.0
+material = SubResource("StandardMaterial3D_8popx")
+
+[node name="CSGCylinder3D25" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.095879, 5.3186636, 6.16613)
+use_collision = true
+radius = 1.0
+height = 12.0
+material = SubResource("StandardMaterial3D_8popx")
+
+[node name="CSGCylinder3D26" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9041214, 5.3186636, -7.83387)
+use_collision = true
+radius = 1.0
+height = 12.0
+material = SubResource("StandardMaterial3D_8popx")
+
+[node name="CSGCylinder3D27" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.095879, 5.3186636, -7.83387)
+use_collision = true
+radius = 1.0
+height = 12.0
+material = SubResource("StandardMaterial3D_8popx")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 0)
+use_collision = true
+size = Vector3(0.5, 10, 30)
+material = SubResource("StandardMaterial3D_d5ou2")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 0)
+use_collision = true
+size = Vector3(0.5, 10, 30)
+material = SubResource("StandardMaterial3D_d5ou2")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5, -15)
+use_collision = true
+size = Vector3(0.5, 10, 30)
+material = SubResource("StandardMaterial3D_d5ou2")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5, 15)
+use_collision = true
+size = Vector3(0.5, 10, 30)
+material = SubResource("StandardMaterial3D_d5ou2")
+
+[node name="OmniLight3D22" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -1.9871445, 6.4439087, -13.154722)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="OmniLight3D27" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -1.9871445, 6.4439087, 10.845278)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="OmniLight3D23" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 13.012856, 3.4439087, 6.8452773)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="OmniLight3D24" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 13.012856, 3.4439087, -7.154722)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="OmniLight3D25" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -12.987144, 3.4439087, 6.8452773)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="OmniLight3D26" type="OmniLight3D" parent="."]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -12.987144, 3.4439087, -7.154722)
+light_color = Color(1, 0.73333335, 0.26666668, 1)
+light_energy = 3.0
+omni_range = 15.0
+
+[node name="rugRectangle" parent="." instance=ExtResource("3_d5ou2")]
+transform = Transform3D(19, 0, 0, 0, 30, 0, 0, 0, 32, -14.591282, -0.19945431, 15.372002)

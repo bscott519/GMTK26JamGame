@@ -13,6 +13,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	total = _count_alive()
 	counting_started = true
+	if total == 0:
+		visible = false
+		set_process(false)
 
 func _process(_delta: float) -> void:
 	if not counting_started:
