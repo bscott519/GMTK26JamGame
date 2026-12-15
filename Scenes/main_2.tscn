@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cix8k5enxarl" path="res://Scripts/game_manager.gd" id="6_f6la0"]
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="7_djkp1"]
 [ext_resource type="PackedScene" uid="uid://djqkoitodg3vt" path="res://Assets/Industrial Buildings (GLB format)/building-s.glb" id="8_ay0lb"]
-[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scenes/finish_line.gd" id="9_630qq"]
+[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scripts/finish_line.gd" id="9_630qq"]
 [ext_resource type="PackedScene" uid="uid://ck7v5sv1bpvc0" path="res://Assets/Roads (GLB format)/road-straight.glb" id="9_nmkph"]
 [ext_resource type="PackedScene" uid="uid://bgvtea8xr6le4" path="res://Assets/Roads (GLB format)/road-intersection-line.glb" id="10_8wnqf"]
 [ext_resource type="PackedScene" uid="uid://beopylaghtt8x" path="res://Assets/Roads (GLB format)/road-crossroad-line.glb" id="11_87gun"]

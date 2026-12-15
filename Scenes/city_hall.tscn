@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://cn5vgnyo8db5j" path="res://Scripts/enemy_zone.gd" id="9_1b7hj"]
 [ext_resource type="PackedScene" uid="uid://cdf4bb85sgflt" path="res://Scenes/mob_associate.tscn" id="10_3pvil"]
 [ext_resource type="PackedScene" uid="uid://cy3nr58mat3vk" path="res://Scenes/armed_mobster.tscn" id="11_vhve8"]
-[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scenes/finish_line.gd" id="12_3pvil"]
+[ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scripts/finish_line.gd" id="12_3pvil"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tbshp"]
 sky_top_color = Color(0.019607844, 0.03137255, 0.078431375, 1)

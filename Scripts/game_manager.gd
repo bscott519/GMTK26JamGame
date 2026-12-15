@@ -36,7 +36,7 @@ func _on_finish_line_body_entered(body: Node3D) -> void:
  
 func _win() -> void:
 	get_tree().paused = true
-	win_label.text = "MADE IT TO CITY HALL (MORE COMING SOON)!\nRemaining Time: %s\n\nPress E for Main Menu" % GlobalTimer.format_time()
+	win_label.text = "CITY SAVED\nRemaining Time: %s\n\nPress E for Main Menu" % GlobalTimer.format_time()
 	win_label.visible = true
 	game_over_active = true
  
