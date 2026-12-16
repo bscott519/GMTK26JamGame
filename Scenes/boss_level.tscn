@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dq82jl8w6a04i"]
+[gd_scene load_steps=30 format=3 uid="uid://dq82jl8w6a04i"]
 
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="1_8popx"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_d5ou2"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://brncnvki45xua" path="res://Scripts/bomb_disarm.gd" id="6_y55xa"]
 [ext_resource type="Texture2D" uid="uid://bsdrcyj28v4m5" path="res://Assets/Sitting Idle_3.png" id="7_iy86w"]
 [ext_resource type="PackedScene" uid="uid://tvx1rosrxgir" path="res://Scenes/mob_boss.tscn" id="10_hsic4"]
+[ext_resource type="Script" uid="uid://cix8k5enxarl" path="res://Scripts/game_manager.gd" id="11_rg183"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6snk"]
 albedo_color = Color(0.62733126, 0.4604466, 0.27511227, 1)
@@ -78,6 +79,15 @@ emission_energy_multiplier = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_d2wid"]
 material = SubResource("StandardMaterial3D_ynf5e")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1eduo"]
+bg_color = Color(0.05882353, 0.16470589, 0.40784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvv8g"]
+bg_color = Color(0.05882353, 0.16470589, 0.40784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g58tb"]
+bg_color = Color(0.05882353, 0.16470589, 0.40784314, 1)
 
 [node name="BossLevel" type="Node3D"]
 
@@ -477,6 +487,151 @@ mesh = SubResource("SphereMesh_d2wid")
 [node name="MobBoss" parent="." instance=ExtResource("10_hsic4")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 1, 0)
 
+[node name="WinLossScreen" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("11_rg183")
+
+[node name="WinLabel" type="Label" parent="WinLossScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8, 0.35686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="LossLabel" type="Label" parent="WinLossScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.3529412, 0.41568628, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="WinLossScreen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="WinLossScreen/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(7.906679e-05, 0.06280566, 0.29067525, 0.56078434)
+
+[node name="PauseLabel" type="Label" parent="WinLossScreen/PauseMenu"]
+layout_mode = 1
+offset_left = 445.0
+offset_top = 129.0
+offset_right = 715.0
+offset_bottom = 225.0
+theme_override_font_sizes/font_size = 70
+text = "PAUSED"
+
+[node name="PauseMainMenuButton" type="Button" parent="WinLossScreen/PauseMenu"]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 400.0
+offset_right = 677.0
+offset_bottom = 480.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_1eduo")
+text = "Main Menu"
+
+[node name="ControlsButton" type="Button" parent="WinLossScreen/PauseMenu"]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 281.0
+offset_right = 677.0
+offset_bottom = 361.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_pvv8g")
+text = "Controls"
+
+[node name="ControlsPanel" type="Control" parent="WinLossScreen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="WinLossScreen/ControlsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(7.906679e-05, 0.06280566, 0.29067525, 0.56078434)
+
+[node name="ControlsListing" type="Label" parent="WinLossScreen/ControlsPanel"]
+layout_mode = 1
+offset_left = 260.0
+offset_top = 68.0
+offset_right = 939.0
+offset_bottom = 529.0
+theme_override_font_sizes/font_size = 40
+text = "WASD/Arrow Keys - Move
+Left Click - Swing Sword/Fire Pistols
+Space - Jump
+Tab - Fire Grapple
+E - Dodge
+1 - Equip Sword
+2 - Equip Pistols
+P - Pause/Unpause"
+
+[node name="CloseControlsButton" type="Button" parent="WinLossScreen/ControlsPanel"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 576.0
+offset_right = 700.0
+offset_bottom = 626.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_g58tb")
+text = "Close"
+
+[node name="BossHUD" type="CanvasLayer" parent="."]
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossHUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_top = 139.0
+offset_right = 230.0
+offset_bottom = 179.0
+grow_horizontal = 2
+
 [connection signal="disarmed" from="BombDisarmZone" to="MobBoss" method="activate"]
+[connection signal="defeated" from="MobBoss" to="WinLossScreen" method="_win"]
+[connection signal="pressed" from="WinLossScreen/PauseMenu/PauseMainMenuButton" to="WinLossScreen" method="_on_pause_main_menu_pressed"]
+[connection signal="pressed" from="WinLossScreen/PauseMenu/ControlsButton" to="WinLossScreen" method="_on_controls_pressed"]
+[connection signal="pressed" from="WinLossScreen/ControlsPanel/CloseControlsButton" to="WinLossScreen" method="_on_close_controls_pressed"]
 
 [editable path="Mayor"]
