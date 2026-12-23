@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 	if remaining > 0:
 		text = "ENEMIES LEFT: %d / %d" % [remaining, total]
 	else:
-		text = "AREA CLEAR - HEAD TO THE EXIT"
+		text = "AREA CLEAR\nHEAD TO THE EXIT"
 
 func _count_alive() -> int:
 	var count := 0
