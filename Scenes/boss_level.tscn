@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dq82jl8w6a04i"]
+[gd_scene load_steps=35 format=3 uid="uid://dq82jl8w6a04i"]
 
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="1_8popx"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_d5ou2"]
@@ -38,6 +38,10 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8popx"]
 albedo_color = Color(0.627451, 0.45882353, 0.27450982, 1)
 metallic = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pvv8g"]
+height = 12.0
+radius = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5ou2"]
 albedo_color = Color(0.627451, 0.45882353, 0.27450982, 1)
@@ -131,12 +135,22 @@ radius = 1.0
 height = 12.0
 material = SubResource("StandardMaterial3D_8popx")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCylinder3D24"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D24/StaticBody3D"]
+shape = SubResource("CylinderShape3D_pvv8g")
+
 [node name="CSGCylinder3D25" type="CSGCylinder3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.095879, 5.3186636, 6.16613)
 use_collision = true
 radius = 1.0
 height = 12.0
 material = SubResource("StandardMaterial3D_8popx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCylinder3D25"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D25/StaticBody3D"]
+shape = SubResource("CylinderShape3D_pvv8g")
 
 [node name="CSGCylinder3D26" type="CSGCylinder3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9041214, 5.3186636, -7.83387)
@@ -145,12 +159,22 @@ radius = 1.0
 height = 12.0
 material = SubResource("StandardMaterial3D_8popx")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCylinder3D26"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D26/StaticBody3D"]
+shape = SubResource("CylinderShape3D_pvv8g")
+
 [node name="CSGCylinder3D27" type="CSGCylinder3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.095879, 5.3186636, -7.83387)
 use_collision = true
 radius = 1.0
 height = 12.0
 material = SubResource("StandardMaterial3D_8popx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCylinder3D27"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D27/StaticBody3D"]
+shape = SubResource("CylinderShape3D_pvv8g")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 0)

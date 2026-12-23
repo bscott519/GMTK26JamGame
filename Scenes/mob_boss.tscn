@@ -21,7 +21,7 @@ size = Vector3(0.2, 0.1, 0.4)
 script = ExtResource("1_kuin6")
 max_health = 400
 bullet_scene = ExtResource("2_86r18")
-right_muzzle = NodePath("RightMuzzle")
+right_muzzle = NodePath("Gun/RightMuzzle")
 shockwave_color = Color(0.99999994, 0.9391614, 0.89951175, 1)
 idle_model = NodePath("Rifle Aiming Idle")
 run_model = NodePath("Rifle Run")
@@ -34,18 +34,77 @@ shape = SubResource("CapsuleShape3D_6exfn")
 visible = false
 mesh = SubResource("CapsuleMesh_kuin6")
 
-[node name="RightMuzzle" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3494103, 0.15364099, 0.88793635)
-
 [node name="Gun" type="MeshInstance3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19778538, 0.20419776, 1.0341346)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.47585118, 0.4286207, 0.09521246)
 mesh = SubResource("BoxMesh_86r18")
+
+[node name="RightMuzzle" type="Marker3D" parent="Gun"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.016954899, -0.05055678, 0.15162493)
 
 [node name="Rifle Aiming Idle" parent="." instance=ExtResource("3_41j45")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
+
+[node name="Skeleton3D" parent="Rifle Aiming Idle" index="1"]
+bones/0/position = Vector3(-0.00062142167, 0.9271689, -0.0014626984)
+bones/0/rotation = Quaternion(-0.11145274, -0.33992878, -0.02476917, 0.9334952)
+bones/1/rotation = Quaternion(0.04972233, -0.00038580646, 0.001979978, 0.9987611)
+bones/2/rotation = Quaternion(0.094403505, 0.00032463676, -0.0051253913, 0.9955208)
+bones/3/rotation = Quaternion(0.18704389, -2.611414e-06, -0.0050904686, 0.98233837)
+bones/4/rotation = Quaternion(0.008660504, 0.06516863, 0.007829019, 0.99780595)
+bones/6/rotation = Quaternion(-0.026330307, 0.19106922, 0.09173691, 0.9769256)
+bones/10/rotation = Quaternion(-0.31734678, -0.30337444, 0.66283226, -0.6065545)
+bones/11/rotation = Quaternion(0.4546813, -0.20526531, 0.28968424, 0.81683177)
+bones/12/rotation = Quaternion(2.5795046e-07, -7.602126e-08, 0.52974266, 0.8481584)
+bones/13/rotation = Quaternion(-0.13097692, -0.83266884, -0.23797661, 0.48257118)
+bones/14/rotation = Quaternion(0.20682006, 0.10305547, 0.16129987, 0.9594725)
+bones/15/rotation = Quaternion(0.030447394, 0.16822769, -0.057402454, 0.9836043)
+bones/16/rotation = Quaternion(-0.03695267, 0.01299973, 0.08538621, 0.9955776)
+bones/18/rotation = Quaternion(0.31733093, -0.013570101, -0.034522478, 0.94758916)
+bones/19/rotation = Quaternion(0.4988981, 7.924876e-09, -0.050837338, 0.86516833)
+bones/20/rotation = Quaternion(0.20906821, -8.15821e-06, -0.02130535, 0.97766894)
+bones/22/rotation = Quaternion(0.44234258, -0.018919641, -0.04699553, 0.89541423)
+bones/23/rotation = Quaternion(0.53696805, -5.355929e-08, -0.054324873, 0.8418516)
+bones/24/rotation = Quaternion(0.15495205, 1.2948707e-06, -0.015676433, 0.9877976)
+bones/26/rotation = Quaternion(0.5057152, -0.026607316, -0.044387236, 0.86114687)
+bones/27/rotation = Quaternion(0.5861266, 3.8313228e-08, -0.05883536, 0.80808043)
+bones/28/rotation = Quaternion(0.22268641, 4.753364e-08, -0.022353256, 0.97463393)
+bones/30/rotation = Quaternion(0.59243304, -0.07249745, -0.0011965024, 0.8023502)
+bones/31/rotation = Quaternion(0.52868843, 4.3404533e-08, -0.055417236, 0.847005)
+bones/32/rotation = Quaternion(0.12137335, 0.0002620812, -0.012690055, 0.9925259)
+bones/34/rotation = Quaternion(0.21488853, -0.35549402, 0.7180329, 0.5584583)
+bones/35/rotation = Quaternion(0.45701975, -0.20103286, -0.58243746, 0.6414714)
+bones/36/rotation = Quaternion(7.599203e-08, 8.915037e-08, -0.7572527, 0.6531222)
+bones/37/rotation = Quaternion(-0.16371918, 0.3914972, 0.24496627, 0.87173253)
+bones/38/rotation = Quaternion(0.32708347, -0.09870408, -0.19270897, 0.91985714)
+bones/39/rotation = Quaternion(-0.049910683, -0.1881455, 0.23329695, 0.9527239)
+bones/40/rotation = Quaternion(-0.15147479, -0.01806211, 0.4667799, 0.87111753)
+bones/42/rotation = Quaternion(0.11021009, 0.006758151, -0.012445466, 0.99380744)
+bones/43/rotation = Quaternion(0.2829638, 6.8208e-08, 0.022885358, 0.95885754)
+bones/44/rotation = Quaternion(0.2567127, 7.1838977e-06, 0.020764196, 0.9662647)
+bones/46/rotation = Quaternion(0.43174443, 0.0012294578, 0.07175681, 0.89913636)
+bones/47/rotation = Quaternion(0.81938595, -2.622387e-07, 0.06567893, 0.56946725)
+bones/48/rotation = Quaternion(0.16321684, -1.2380211e-06, 0.013082964, 0.9865035)
+bones/50/rotation = Quaternion(0.47885883, 0.03726472, 0.008018888, 0.8770641)
+bones/51/rotation = Quaternion(0.76234925, 7.4691805e-08, 0.06050306, 0.64433146)
+bones/52/rotation = Quaternion(0.42582998, 1.954277e-08, 0.033795897, 0.9041718)
+bones/54/rotation = Quaternion(0.5358723, 0.0476743, 0.008775284, 0.8429063)
+bones/55/rotation = Quaternion(0.65793544, 3.9795623e-07, 0.05512932, 0.75105375)
+bones/56/rotation = Quaternion(0.49729896, -0.00022837304, 0.04153737, 0.86658436)
+bones/58/rotation = Quaternion(0.39685643, 0.057347752, 0.90484625, -0.1430718)
+bones/59/rotation = Quaternion(-0.203615, -0.0031921393, -0.0068851183, 0.9790217)
+bones/60/rotation = Quaternion(0.3087056, -0.009155516, -0.030371742, 0.9506286)
+bones/61/rotation = Quaternion(0.4605386, -0.019904822, 0.056329656, 0.8856269)
+bones/63/rotation = Quaternion(0.046862278, -0.047501974, 0.99650276, 0.05029832)
+bones/64/rotation = Quaternion(-0.28714332, 0.009628043, 0.008556601, 0.95780104)
+bones/65/rotation = Quaternion(0.49940705, 0.13740861, 0.032833837, 0.854771)
+bones/66/rotation = Quaternion(0.46093956, 0.019915607, -0.056319438, 0.8854188)
 
 [node name="Rifle Death" parent="." instance=ExtResource("4_itvp6")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
 
 [node name="Rifle Run" parent="." instance=ExtResource("5_ssa86")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
+
+[editable path="Rifle Aiming Idle"]
+[editable path="Rifle Death"]
+[editable path="Rifle Run"]
