@@ -85,7 +85,7 @@ var next_shot_is_left: bool = false
 @onready var gun_sfx: AudioStreamPlayer = $GunSFX
 @onready var sword_sfx: AudioStreamPlayer = $SwordSFX
 @export var impact_effect_scene: PackedScene
-@onready var sword: MeshInstance3D = $Head/RightHand/Sword
+@onready var sword: Node3D = $Head/RightHand/Voltblade
 @export var blood_splatter_scene: PackedScene
 @export var sword_impact_scene: PackedScene
 @onready var idle_model: Node3D = $Idle
