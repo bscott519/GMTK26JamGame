@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://tvx1rosrxgir"]
+[gd_scene load_steps=10 format=3 uid="uid://tvx1rosrxgir"]
 
 [ext_resource type="Script" uid="uid://bv1b5626euk2g" path="res://Scripts/mob_boss.gd" id="1_kuin6"]
 [ext_resource type="PackedScene" uid="uid://ca03vvy65ydj8" path="res://Scenes/bullet.tscn" id="2_86r18"]
+[ext_resource type="PackedScene" uid="uid://dlbwxsouly4nj" path="res://Assets/BossAnims/Rifle Aiming Idle.fbx" id="3_41j45"]
+[ext_resource type="PackedScene" uid="uid://bloilb8mhsfex" path="res://Assets/BossAnims/Rifle Death.fbx" id="4_itvp6"]
+[ext_resource type="PackedScene" uid="uid://fkcbqgjn2tam" path="res://Assets/BossAnims/Rifle Run.fbx" id="5_ssa86"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6exfn"]
 
@@ -14,17 +17,21 @@ albedo_color = Color(0.17254902, 0.17254902, 0.17254902, 1)
 material = SubResource("StandardMaterial3D_sj71h")
 size = Vector3(0.2, 0.1, 0.4)
 
-[node name="MobBoss" type="CharacterBody3D" node_paths=PackedStringArray("right_muzzle")]
+[node name="MobBoss" type="CharacterBody3D" node_paths=PackedStringArray("right_muzzle", "idle_model", "run_model", "death_model")]
 script = ExtResource("1_kuin6")
 max_health = 400
 bullet_scene = ExtResource("2_86r18")
 right_muzzle = NodePath("RightMuzzle")
 shockwave_color = Color(0.99999994, 0.9391614, 0.89951175, 1)
+idle_model = NodePath("Rifle Aiming Idle")
+run_model = NodePath("Rifle Run")
+death_model = NodePath("Rifle Death")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_6exfn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("CapsuleMesh_kuin6")
 
 [node name="RightMuzzle" type="Marker3D" parent="."]
@@ -33,3 +40,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3494103, 0.15364099, 0.8879
 [node name="Gun" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19778538, 0.20419776, 1.0341346)
 mesh = SubResource("BoxMesh_86r18")
+
+[node name="Rifle Aiming Idle" parent="." instance=ExtResource("3_41j45")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
+
+[node name="Rifle Death" parent="." instance=ExtResource("4_itvp6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
+
+[node name="Rifle Run" parent="." instance=ExtResource("5_ssa86")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)

@@ -55,6 +55,12 @@ enum State { CHASE, WINDUP, AIRBORNE, RECOVER }
 @export var shockwave_thickness: float = 1.0
 @export var shockwave_color: Color = Color(1.0, 0.55, 0.15, 1.0)
 
+@export_group("Models (one Mixamo model per animation)")
+@export var idle_model: Node3D
+@export var run_model: Node3D
+@export var death_model: Node3D
+var current_model: Node3D
+
 @export_group("Phase 2")
 @export_range(0.0, 1.0) var phase_two_health: float = 0.5  # gets faster below this fraction of health
 @export var phase_two_speed_mult: float = 1.4
@@ -110,6 +116,7 @@ func activate() -> void:
 		health_bar.max_value = max_health
 		health_bar.value = cur_health
 		health_bar.visible = true
+	show_model(idle_model)
 
 func take_dmg(amount: int, _knockback: Vector3 = Vector3.ZERO) -> void:
 	if not active or is_dying:
@@ -131,7 +138,7 @@ func die() -> void:
 	collision_layer = 0
 	if health_bar:
 		health_bar.visible = false
-	_play(anim_death)
+	show_model(death_model)
 	await get_tree().create_timer(death_delay).timeout
 	defeated.emit()
 
@@ -186,7 +193,7 @@ func _process_chase(delta: float) -> void:
 		velocity.z = side.z * move_speed * 0.6
 
 	_face(dir)
-	_play(anim_move)
+	show_model(run_model)
 	_update_guns(delta)
 
 	slam_timer -= delta
@@ -263,7 +270,7 @@ func _jump() -> void:
 	velocity.y = jump_velocity
 	left_ground = false
 	state = State.AIRBORNE
-	_play(anim_jump)
+	show_model(idle_model)
 
 func _process_airborne() -> void:
 	if not is_on_floor():
@@ -336,7 +343,17 @@ func _update_shockwave(delta: float) -> void:
 			wave_mesh.queue_free()
 		wave_mesh = null
 
-func _play(anim_name: String) -> void:
-	if anim_player and anim_name != "" and anim_player.has_animation(anim_name) \
-			and anim_player.current_animation != anim_name:
-		anim_player.play(anim_name)
+func show_model(model: Node3D) -> void:
+	if not model or model == current_model:
+		return
+	current_model = model
+	for m in [idle_model, run_model, death_model]:
+		if m:
+			m.visible = (m == model)
+	var ap := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap:
+		for anim_name in ap.get_animation_list():
+			if anim_name != "RESET":
+				ap.play(anim_name)
+				ap.seek(0.0, true)
+				break
