@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://d2t8wsobj8y55" path="res://Assets/City Buildings (GLB format)/low-detail-building-d.glb" id="34_ry7t5"]
 [ext_resource type="PackedScene" uid="uid://btd6timx237ad" path="res://Assets/City Buildings (GLB format)/low-detail-building-e.glb" id="35_i8t7j"]
 [ext_resource type="PackedScene" uid="uid://d3gf7iq5kqy5r" path="res://Assets/Idle.fbx" id="35_lu5hq"]
+[ext_resource type="PackedScene" uid="uid://ccuy7cip5s2d2" path="res://Assets/Voltblade.glb" id="36_fl2gx"]
 [ext_resource type="PackedScene" uid="uid://bbqhjsxskc7y8" path="res://Assets/City Buildings (GLB format)/building-e.glb" id="36_u3ukq"]
 [ext_resource type="PackedScene" uid="uid://d37hnsgrq210e" path="res://Assets/City Buildings (GLB format)/low-detail-building-g.glb" id="37_ara8g"]
 
@@ -517,15 +518,11 @@ size = Vector3(1183.7432, 115, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gaafq"]
 size = Vector3(100, 115, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x436g"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cw1g"]
 albedo_color = Color(0.2, 0.53333336, 1, 1)
 emission_enabled = true
 emission = Color(0.2, 0.53333336, 1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_fl2gx"]
-material = SubResource("StandardMaterial3D_x436g")
-radius = 0.04
-height = 1.2
+emission_energy_multiplier = 0.5
 
 [node name="CapsuleShot" type="Node3D"]
 script = ExtResource("1_lu5hq")
@@ -5171,9 +5168,14 @@ layers = 3
 transform = Transform3D(-0.775602, -0.38827175, 0.49768114, -0.10189384, 0.85511225, 0.50833124, -0.62294394, 0.34355208, -0.7027892, 0.6917114, 2.1668549, -0.67318726)
 
 [node name="Sword" type="MeshInstance3D" parent="Idle"]
-transform = Transform3D(-0.9219509, -0.29669386, 0.24895576, 1.6242208e-09, 0.6427876, 0.7660444, -0.3873063, 0.7062553, -0.5926187, 0.1326294, 1.0800552, 0.62927246)
-mesh = SubResource("CapsuleMesh_fl2gx")
+transform = Transform3D(-0.9219507, -0.29669386, 0.24895564, 1.6242208e-09, 0.6427876, 0.7660444, -0.3873062, 0.70625526, -0.5926186, 0.12634277, 1.1221848, 0.6343384)
 skeleton = NodePath("../..")
+
+[node name="Voltblade" parent="Idle/Sword" instance=ExtResource("36_fl2gx")]
+transform = Transform3D(-1.6391277e-07, -1.1920929e-07, 0.7999998, -8.940697e-08, 0.80000025, -2.9802322e-08, -0.80000055, 1.4901161e-07, 2.9802322e-08, -0.004760742, -0.627121, -0.046554565)
+
+[node name="mergedBlocks(Clone)" parent="Idle/Sword/Voltblade" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_0cw1g")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(0.67071015, 0.5916615, 0.44730812, -0.7066897, 0.32660675, 0.62762856, 0.22524984, -0.7370649, 0.6371796, -730.59076, 77.101555, 347.25784)
@@ -5438,3 +5440,4 @@ spot_angle = 20.0
 [editable path="building-e2"]
 [editable path="low-detail-building-g2"]
 [editable path="Idle"]
+[editable path="Idle/Sword/Voltblade"]

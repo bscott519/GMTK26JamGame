@@ -18,7 +18,7 @@ signal defeated
 
 enum State { CHASE, WINDUP, AIRBORNE, RECOVER }
 
-@export var max_health: int = 600
+@export var max_health: int = 500
 @export var max_damage_per_hit: int = 60  # stops anything (like the special) from one-shotting him
 @export var move_speed: float = 3.5
 @export var min_distance: float = 7.0
