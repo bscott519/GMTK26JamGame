@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://ckpu6iuyedi0l" path="res://addons/proto_controller/health_bar.gd" id="6_h60nn"]
 [ext_resource type="PackedScene" uid="uid://phfm2eeidrcl" path="res://Assets/Jumping (1).fbx" id="6_ue3g7"]
 [ext_resource type="PackedScene" uid="uid://ujvmmi62qp8r" path="res://Assets/Standard Run (1).fbx" id="7_ue3g7"]
+[ext_resource type="PackedScene" uid="uid://jjyqejeswdu8" path="res://Assets/MobPistol.glb" id="9_jc6e2"]
 [ext_resource type="AudioStream" uid="uid://37poe23tktee" path="res://Sounds/392229__morganpurkis__single-pistol-gunshot-33.wav" id="9_q1ipm"]
 [ext_resource type="AudioStream" uid="uid://bgshc67anlcb6" path="res://Sounds/SwordHit.wav" id="10_ue3g7"]
 [ext_resource type="PackedScene" uid="uid://ccuy7cip5s2d2" path="res://Assets/Voltblade.glb" id="10_ymooi"]
@@ -23,12 +24,11 @@
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q1ipm"]
-albedo_color = Color(0.17103916, 0.17103916, 0.17103916, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5hfox"]
-material = SubResource("StandardMaterial3D_q1ipm")
-size = Vector3(0.2, 0.1, 0.4)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymooi"]
+albedo_color = Color(0.2, 0.53333336, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.53333336, 1, 1)
+emission_energy_multiplier = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2uji"]
 albedo_color = Color(0, 0, 0, 1)
@@ -551,25 +551,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44142616, -0.549, -0.439947
 [node name="Pistol" type="MeshInstance3D" parent="Head/RightHand"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03622845, 0, -0.16444772)
 visible = false
-mesh = SubResource("BoxMesh_5hfox")
+
+[node name="MobPistol" parent="Head/RightHand/Pistol" instance=ExtResource("9_jc6e2")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.06728512, 0.009730101, 0.2623946)
 
 [node name="MuzzleFlash" parent="Head/RightHand/Pistol" instance=ExtResource("2_6dqce")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010749698, 0, -0.26616395)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06647569, 0.23331606, -0.3766873)
 
 [node name="Voltblade" parent="Head/RightHand" instance=ExtResource("10_ymooi")]
 transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 0, -0.28402615, 0)
 
+[node name="mergedBlocks(Clone)" parent="Head/RightHand/Voltblade" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_ymooi")
+
 [node name="LeftHand" type="Marker3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.595, -0.549, -0.44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.441, -0.549, -0.44)
 
 [node name="Pistol2" type="MeshInstance3D" parent="Head/LeftHand"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036, 0, -0.164)
 visible = false
-mesh = SubResource("BoxMesh_5hfox")
 skeleton = NodePath("../../RightHand")
 
+[node name="MobPistol" parent="Head/LeftHand/Pistol2" instance=ExtResource("9_jc6e2")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.06728512, 0.009730101, 0.2623946)
+
 [node name="MuzzleFlash" parent="Head/LeftHand/Pistol2" instance=ExtResource("2_6dqce")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010749698, 0, -0.26616395)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06647569, 0.23331606, -0.3766873)
 
 [node name="StretchedArm" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.9303732, 0)
