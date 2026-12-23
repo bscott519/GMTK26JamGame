@@ -730,6 +730,7 @@ size = Vector3(15, 30, 5)
 
 [node name="Bridge4" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468, 12, 40)
+use_collision = true
 size = Vector3(100, 3, 20)
 
 [node name="BridgePillar2" type="CSGBox3D" parent="."]
