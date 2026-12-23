@@ -1,6 +1,6 @@
 extends Node
 
-@export var max_attackers: int = 2
+@export var max_attackers: int = 3
 var current_attackers: int = 0
  
 ## Returns true and reserves a slot if one's available; false if all slots are taken (caller should NOT attack in that case).

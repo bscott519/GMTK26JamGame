@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bs72ogkvdd7d6"]
+[gd_scene load_steps=31 format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://btkacfexq1kj6" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
 [ext_resource type="PackedScene" uid="uid://bl8if06tfld0e" path="res://Scenes/impact_effect.tscn" id="2_0rk7u"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://dxc0cnrr2shb8" path="res://addons/proto_controller/ammo_label.gd" id="13_2yh8o"]
 [ext_resource type="Script" uid="uid://3os8qg3vhgk1" path="res://addons/proto_controller/focus_bar.gd" id="15_gxq8o"]
 [ext_resource type="PackedScene" uid="uid://dyiqhr7snkbc2" path="res://Scenes/enemy_counter.tscn" id="17_3o3af"]
+[ext_resource type="FontFile" uid="uid://bqhbresn1sanh" path="res://Assets/Kenney Future Narrow.ttf" id="20_6s64k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
@@ -643,6 +644,7 @@ offset_right = -67.0
 offset_bottom = -37.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("20_6s64k")
 theme_override_font_sizes/font_size = 40
 script = ExtResource("13_2yh8o")
 
@@ -652,6 +654,7 @@ offset_left = -97.0
 offset_top = -54.0
 offset_right = 127.0
 offset_bottom = 1.0
+theme_override_fonts/font = ExtResource("20_6s64k")
 theme_override_font_sizes/font_size = 40
 text = "Reloading..."
 
@@ -675,10 +678,13 @@ offset_left = 2.0
 offset_top = -38.0
 offset_right = 446.0
 offset_bottom = 17.0
+theme_override_fonts/font = ExtResource("20_6s64k")
 theme_override_font_sizes/font_size = 25
-text = "Special Ready - Press F!"
+text = "Special Ready - Press F"
 
 [node name="EnemyCounter" parent="CanvasLayer" instance=ExtResource("17_3o3af")]
+theme_override_constants/outline_size = 3
+counter_font = ExtResource("20_6s64k")
 
 [editable path="Idle"]
 [editable path="Jumping"]

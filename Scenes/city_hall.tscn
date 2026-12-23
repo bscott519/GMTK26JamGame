@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://cqvmdp40n8b1t"]
+[gd_scene load_steps=42 format=3 uid="uid://cqvmdp40n8b1t"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_tbshp"]
 [ext_resource type="PackedScene" uid="uid://c7i5uhj5753wp" path="res://Assets/Furniture (GLB format)/doorwayFront.glb" id="2_lpgjf"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cy3nr58mat3vk" path="res://Scenes/armed_mobster.tscn" id="11_vhve8"]
 [ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scripts/finish_line.gd" id="12_3pvil"]
 [ext_resource type="Script" uid="uid://cix8k5enxarl" path="res://Scripts/game_manager.gd" id="13_vhve8"]
+[ext_resource type="FontFile" uid="uid://bqhbresn1sanh" path="res://Assets/Kenney Future Narrow.ttf" id="14_wgxvm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tbshp"]
 sky_top_color = Color(0.019607844, 0.03137255, 0.078431375, 1)
@@ -941,6 +942,7 @@ offset_left = 445.0
 offset_top = 129.0
 offset_right = 715.0
 offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("14_wgxvm")
 theme_override_font_sizes/font_size = 70
 text = "PAUSED"
 
@@ -950,6 +952,7 @@ offset_left = 477.0
 offset_top = 400.0
 offset_right = 677.0
 offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("14_wgxvm")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_wgxvm")
 text = "Main Menu"
@@ -960,6 +963,7 @@ offset_left = 477.0
 offset_top = 281.0
 offset_right = 677.0
 offset_bottom = 361.0
+theme_override_fonts/font = ExtResource("14_wgxvm")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_it7ci")
 text = "Controls"
@@ -983,10 +987,11 @@ color = Color(7.906679e-05, 0.06280566, 0.29067525, 0.56078434)
 
 [node name="ControlsListing" type="Label" parent="WinLossScreen/ControlsPanel"]
 layout_mode = 1
-offset_left = 260.0
+offset_left = 138.0
 offset_top = 68.0
-offset_right = 939.0
+offset_right = 817.0
 offset_bottom = 529.0
+theme_override_fonts/font = ExtResource("14_wgxvm")
 theme_override_font_sizes/font_size = 40
 text = "WASD/Arrow Keys - Move
 Left Click - Swing Sword/Fire Pistols
@@ -1003,6 +1008,7 @@ offset_left = 500.0
 offset_top = 576.0
 offset_right = 700.0
 offset_bottom = 626.0
+theme_override_fonts/font = ExtResource("14_wgxvm")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_pf548")
 text = "Close"

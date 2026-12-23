@@ -1,4 +1,4 @@
-[gd_scene load_steps=128 format=4 uid="uid://s0d73ntjqyfw"]
+[gd_scene load_steps=129 format=4 uid="uid://s0d73ntjqyfw"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_y2yxb"]
 [ext_resource type="PackedScene" uid="uid://cdf4bb85sgflt" path="res://Scenes/mob_associate.tscn" id="3_6sl1r"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://mxdxcbmrbgbf" path="res://Scenes/countdown.tscn" id="7_djkp1"]
 [ext_resource type="PackedScene" uid="uid://djqkoitodg3vt" path="res://Assets/Industrial Buildings (GLB format)/building-s.glb" id="8_ay0lb"]
 [ext_resource type="Script" uid="uid://5el0d778oy7d" path="res://Scripts/finish_line.gd" id="9_630qq"]
+[ext_resource type="FontFile" uid="uid://bqhbresn1sanh" path="res://Assets/Kenney Future Narrow.ttf" id="9_gaafq"]
 [ext_resource type="PackedScene" uid="uid://ck7v5sv1bpvc0" path="res://Assets/Roads (GLB format)/road-straight.glb" id="9_nmkph"]
 [ext_resource type="PackedScene" uid="uid://bgvtea8xr6le4" path="res://Assets/Roads (GLB format)/road-intersection-line.glb" id="10_8wnqf"]
 [ext_resource type="PackedScene" uid="uid://beopylaghtt8x" path="res://Assets/Roads (GLB format)/road-crossroad-line.glb" id="11_87gun"]
@@ -2539,6 +2540,7 @@ offset_left = 445.0
 offset_top = 129.0
 offset_right = 715.0
 offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("9_gaafq")
 theme_override_font_sizes/font_size = 70
 text = "PAUSED"
 
@@ -2548,6 +2550,7 @@ offset_left = 477.0
 offset_top = 400.0
 offset_right = 677.0
 offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("9_gaafq")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_djkp1")
 text = "Main Menu"
@@ -2558,6 +2561,7 @@ offset_left = 477.0
 offset_top = 281.0
 offset_right = 677.0
 offset_bottom = 361.0
+theme_override_fonts/font = ExtResource("9_gaafq")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_ay0lb")
 text = "Controls"
@@ -2581,10 +2585,11 @@ color = Color(7.906679e-05, 0.06280566, 0.29067525, 0.56078434)
 
 [node name="ControlsListing" type="Label" parent="WinLossScreen/ControlsPanel"]
 layout_mode = 1
-offset_left = 260.0
+offset_left = 138.0
 offset_top = 68.0
-offset_right = 939.0
+offset_right = 1022.0
 offset_bottom = 529.0
+theme_override_fonts/font = ExtResource("9_gaafq")
 theme_override_font_sizes/font_size = 40
 text = "WASD/Arrow Keys - Move
 Left Click - Swing Sword/Fire Pistols
@@ -2601,6 +2606,7 @@ offset_left = 500.0
 offset_top = 576.0
 offset_right = 700.0
 offset_bottom = 626.0
+theme_override_fonts/font = ExtResource("9_gaafq")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_nmkph")
 text = "Close"

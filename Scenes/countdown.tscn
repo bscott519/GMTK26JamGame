@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://mxdxcbmrbgbf"]
+[gd_scene load_steps=4 format=3 uid="uid://mxdxcbmrbgbf"]
 
 [ext_resource type="Script" uid="uid://dyxxaorer3q0c" path="res://Scripts/countdown.gd" id="1_5oaki"]
+[ext_resource type="FontFile" uid="uid://bqhbresn1sanh" path="res://Assets/Kenney Future Narrow.ttf" id="1_jdl17"]
 [ext_resource type="Script" uid="uid://bnlc2rwakdyia" path="res://Scripts/screen_flash.gd" id="2_q85f0"]
 
 [node name="Countdown" type="CanvasLayer"]
@@ -13,6 +14,7 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_jdl17")
 theme_override_font_sizes/font_size = 70
 text = "
 "

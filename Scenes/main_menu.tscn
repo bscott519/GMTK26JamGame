@@ -143,7 +143,6 @@ text = "QUIT
 "
 
 [node name="ControlsPanel" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -162,10 +161,11 @@ color = Color(0, 0.25882354, 0.8745098, 1)
 
 [node name="ControlsListing" type="Label" parent="ControlsPanel"]
 layout_mode = 1
-offset_left = 260.0
+offset_left = 138.0
 offset_top = 68.0
-offset_right = 939.0
+offset_right = 1022.0
 offset_bottom = 529.0
+theme_override_fonts/font = ExtResource("2_48xlc")
 theme_override_font_sizes/font_size = 40
 text = "WASD/Arrow Keys - Move
 Left Click - Swing Sword/Fire Pistols
@@ -182,6 +182,7 @@ offset_left = 500.0
 offset_top = 576.0
 offset_right = 700.0
 offset_bottom = 626.0
+theme_override_fonts/font = ExtResource("2_48xlc")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_28flt")
 text = "Close"

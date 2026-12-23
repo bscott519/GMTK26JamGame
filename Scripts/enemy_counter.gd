@@ -4,8 +4,15 @@ var total: int = 0
 var remaining: int = 0
 var counting_started: bool = false
 
+@export var counter_font: Font
+
 func _ready() -> void:
 	add_to_group("enemy_counter")
+	if counter_font:
+		add_theme_font_override("font", counter_font)
+	add_theme_font_size_override("font_size", 28)
+	add_theme_color_override("font_outline_color", Color.BLACK)
+	add_theme_constant_override("outline_size", 8)
 	text = ""
 	# Enemy zones spawn with call_deferred, so wait two frames for every
 	# enemy to enter the tree and join the "enemy" group before counting.
