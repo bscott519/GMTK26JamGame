@@ -49,12 +49,13 @@ func _on_player_died() -> void:
 	_lose("YOU DIED\n[Press E for Main Menu]")
 
 func _lose(message: String) -> void:
-	if get_tree().paused:
-		return  # already showing a fail/win screen, don't double-trigger
-	get_tree().paused = true
-	loss_label.text = message
-	loss_label.visible = true
+	if game_over_active:
+		return
 	game_over_active = true
+	if loss_label:
+		loss_label.text = message
+		loss_label.visible = true
+	get_tree().paused = true
 
 func _toggle_pause() -> void:
 	if game_over_active:
